@@ -203,6 +203,22 @@ A：不要。那是 Part 1-only（约 7 人）的早期版本，功能已被 `pa
 
 ---
 
+## 局限与注意事项
+
+- **复现范围仅平地行走**：只抽取 Camargo 数据集的 level-ground walking，
+  坡道 / 楼梯 / 变速等其他任务未使用；控制器的峰值检测相位估计也是按平地步态调参的。
+- **演示口径**：图 3 与 `--subject` 默认值为 **AB06**，辅助力矩按 **75 kg** 参考体重
+  把 Nm/kg 换算成 Nm（`REFERENCE_BODY_MASS_KG`）；换被试或体重需同步改常量。
+- **纯软件复现，无硬件验证**：结果是在公开数据集上完成的离线提取 + 在线查表演示，
+  没有外骨骼硬件在环或人体佩戴实验。
+- **中间 CSV 必须本地生成**：`processed/*.csv`（含约 1.5 GB 的 `levelground_all.csv`）
+  被 gitignore，clone 后必须先跑完步骤 1、2 才能跑步骤 3。
+- **无显示器环境**：服务器 / CI 上请先 `export MPLBACKEND=Agg`（Windows PowerShell 为 `$env:MPLBACKEND="Agg"`）。
+- **`mat-io` 包名与 import 名不一致**：pip 装 `mat-io`，代码里 `import matio`。
+- **`archive/` 勿运行**：其中脚本只覆盖 Part 1（约 7 人），已被 `pan2023_full_dataset.py` 取代，保留仅为溯源。
+
+---
+
 ## 参考文献
 
 1. Camargo, J. et al. (2021). A comprehensive, open-source dataset of lower limb biomechanics. *Data in Brief*, 36, 107036.
